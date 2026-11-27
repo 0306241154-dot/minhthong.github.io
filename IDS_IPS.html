@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đồ án IDS/IPS - 18 Slide</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #020914;
+    color: #ffffff;
+}
+
+.presentation {
+    width: 100%;
+    max-width: 1200px;
+    height: 675px;
+    margin: 25px auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #061326, #0b2948);
+    border: 1px solid #1c4770;
+    border-radius: 12px;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 65px 75px;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+.slide.active {
+    display: flex;
+}
+
+.slide::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: -100px;
+    bottom: -150px;
+    border: 2px solid #32d7ff35;
+    border-radius: 50%;
+    box-shadow: 0 0 0 40px #32d7ff10,
+                0 0 0 80px #32d7ff08;
+}
+
+.top {
+    position: absolute;
+    top: 25px;
+    left: 75px;
+    right: 75px;
+    display: flex;
+    justify-content: space-between;
+    color: #8ba9c9;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #32d7ff;
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.line {
+    width: 100px;
+    height: 5px;
+    background: #32d7ff;
+    margin-bottom: 30px;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    font-size: 22px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    color: #dceaff;
+}
+
+li::marker {
+    color: #32d7ff;
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    left: 75px;
+    right: 75px;
+    display: flex;
+    justify-content: space-between;
+    color: #8ba9c9;
+    font-size: 12px;
+}
+
+.controls {
+    text-align: center;
+    margin: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 5px;
+    background: #0879bd;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #0ba9e8;
+}
+
+#counter {
+    color: white;
+    margin: 0 15px;
+}
+
+@media(max-width: 700px) {
+    .presentation {
+        height: 600px;
+        margin: 10px;
+    }
+
+    .slide {
+        padding: 55px 25px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    li {
+        font-size: 17px;
+    }
+
+    .top, .footer {
+        left: 25px;
+        right: 25px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .presentation {
+        height: auto;
+        width: 100%;
+        border: none;
+        margin: 0;
+    }
+
+    .slide {
+        display: flex !important;
+        height: 675px;
+        page-break-after: always;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .controls {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="presentation">
+
+<!-- SLIDE 1 -->
+<section class="slide active">
+<div class="top">
+<span>ĐỒ ÁN IDS / IPS</span><span>01 / 18</span>
+</div>
+<div class="subtitle">ĐỒ ÁN CÔNG NGHỆ THÔNG TIN</div>
+<h1>HỆ THỐNG IDS/IPS</h1>
+<div class="line"></div>
+<ul>
+<li>Hệ thống phát hiện và ngăn chặn xâm nhập mạng</li>
+<li>Intrusion Detection System / Intrusion Prevention System</li>
+<li>Sinh viên: ................................</li>
+<li>Giảng viên hướng dẫn: ................................</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO ĐẲNG KỸ THUẬT CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>02 / 18</span></div>
+<div class="subtitle">BỐI CẢNH VÀ LÝ DO CHỌN ĐỀ TÀI</div>
+<h1>TỔNG QUAN ĐỀ TÀI</h1>
+<div class="line"></div>
+<ul>
+<li>Mạng máy tính ngày càng đối mặt với nhiều nguy cơ tấn công.</li>
+<li>Tường lửa chưa đủ để nhận diện mọi hành vi bất thường.</li>
+<li>IDS hỗ trợ phát hiện; IPS có khả năng ngăn chặn lưu lượng độc hại.</li>
+<li>Đề tài tìm hiểu nguyên lý, kiến trúc và ứng dụng IDS/IPS.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>03 / 18</span></div>
+<div class="subtitle">NHỮNG NỘI DUNG CẦN ĐẠT</div>
+<h1>MỤC TIÊU NGHIÊN CỨU</h1>
+<div class="line"></div>
+<ul>
+<li>Trình bày khái niệm và vai trò của IDS/IPS.</li>
+<li>Phân tích các mô hình, thành phần và nguyên lý hoạt động.</li>
+<li>So sánh IDS với IPS và các phương pháp phát hiện.</li>
+<li>Tìm hiểu Snort, Suricata và Wazuh.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>04 / 18</span></div>
+<div class="subtitle">INTRUSION DETECTION SYSTEM</div>
+<h1>KHÁI NIỆM IDS</h1>
+<div class="line"></div>
+<ul>
+<li>IDS là hệ thống giám sát hoạt động mạng hoặc máy tính.</li>
+<li>Phát hiện dấu hiệu xâm nhập và hành vi bất thường.</li>
+<li>Khi phát hiện sự kiện, IDS ghi log và gửi cảnh báo.</li>
+<li>IDS chủ yếu phát hiện, không trực tiếp chặn luồng dữ liệu.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>05 / 18</span></div>
+<div class="subtitle">INTRUSION PREVENTION SYSTEM</div>
+<h1>KHÁI NIỆM IPS</h1>
+<div class="line"></div>
+<ul>
+<li>IPS giám sát lưu lượng và hoạt động hệ thống theo thời gian thực.</li>
+<li>Phân tích gói tin để nhận diện nguy cơ.</li>
+<li>Có thể chặn gói tin hoặc kết nối độc hại.</li>
+<li>IPS thường được triển khai trực tiếp trên đường truyền dữ liệu.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>06 / 18</span></div>
+<div class="subtitle">ĐIỂM GIỐNG VÀ KHÁC NHAU</div>
+<h1>SO SÁNH IDS VÀ IPS</h1>
+<div class="line"></div>
+<ul>
+<li>Giống nhau: giám sát, phân tích và nhận diện dấu hiệu tấn công.</li>
+<li>IDS: phát hiện và cảnh báo.</li>
+<li>IPS: phát hiện và có khả năng tự động chặn.</li>
+<li>IDS ít ảnh hưởng lưu lượng; IPS cần cấu hình chính xác.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>07 / 18</span></div>
+<div class="subtitle">THEO PHẠM VI GIÁM SÁT</div>
+<h1>PHÂN LOẠI IDS/IPS</h1>
+<div class="line"></div>
+<ul>
+<li>HIDS: giám sát trên máy chủ hoặc máy trạm.</li>
+<li>NIDS: giám sát lưu lượng tại một phân đoạn mạng.</li>
+<li>HIPS: phát hiện và ngăn chặn trên thiết bị đầu cuối.</li>
+<li>NIPS: ngăn chặn lưu lượng mạng đáng ngờ.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>08 / 18</span></div>
+<div class="subtitle">CÁC THÀNH PHẦN CHÍNH</div>
+<h1>KIẾN TRÚC TỔNG THỂ</h1>
+<div class="line"></div>
+<ul>
+<li>Nguồn dữ liệu: packet, log, system event và lưu lượng mạng.</li>
+<li>Sensor/Agent: thu thập dữ liệu.</li>
+<li>Detection Engine: phân tích và nhận diện tấn công.</li>
+<li>Management Console: quản lý luật, cảnh báo và cấu hình.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>09 / 18</span></div>
+<div class="subtitle">NETWORK-BASED IDS</div>
+<h1>MÔ HÌNH NIDS</h1>
+<div class="line"></div>
+<ul>
+<li>Đặt sensor tại cổng mirror/SPAN của switch hoặc TAP mạng.</li>
+<li>Thu thập bản sao lưu lượng để phân tích.</li>
+<li>Giám sát nhiều máy trong cùng phân đoạn mạng.</li>
+<li>Phát hiện quét cổng, khai thác dịch vụ và lưu lượng bất thường.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 10 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>10 / 18</span></div>
+<div class="subtitle">HOST-BASED IDS</div>
+<h1>MÔ HÌNH HIDS</h1>
+<div class="line"></div>
+<ul>
+<li>Cài agent trực tiếp trên máy chủ hoặc máy trạm.</li>
+<li>Theo dõi log, tiến trình và thay đổi file.</li>
+<li>Phát hiện thay đổi trái phép trên từng máy.</li>
+<li>Cần quản lý agent và tài nguyên trên nhiều thiết bị.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 11 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>11 / 18</span></div>
+<div class="subtitle">QUY TRÌNH XỬ LÝ CƠ BẢN</div>
+<h1>NGUYÊN LÝ HOẠT ĐỘNG</h1>
+<div class="line"></div>
+<ul>
+<li>1. Thu thập dữ liệu từ mạng hoặc máy chủ.</li>
+<li>2. Chuẩn hóa và phân tích dữ liệu.</li>
+<li>3. So khớp chữ ký hoặc xác định hành vi bất thường.</li>
+<li>4. Tạo cảnh báo; IPS có thể thực hiện hành động chặn.</li>
+<li>5. Lưu log, báo cáo và cập nhật quy tắc.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 12 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>12 / 18</span></div>
+<div class="subtitle">CÁC KỸ THUẬT PHỔ BIẾN</div>
+<h1>PHƯƠNG PHÁP PHÁT HIỆN</h1>
+<div class="line"></div>
+<ul>
+<li>Signature-based: so khớp mẫu/chữ ký đã biết.</li>
+<li>Anomaly-based: tìm hành vi khác thường so với bình thường.</li>
+<li>Stateful protocol analysis: kiểm tra trạng thái giao thức.</li>
+<li>Kết hợp nhiều phương pháp giúp tăng khả năng phát hiện.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 13 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>13 / 18</span></div>
+<div class="subtitle">VÍ DỤ TÌNH HUỐNG</div>
+<h1>CÁC MỐI ĐE DỌA</h1>
+<div class="line"></div>
+<ul>
+<li>Port scanning: dò tìm cổng và dịch vụ đang mở.</li>
+<li>Brute-force: thử nhiều mật khẩu để chiếm tài khoản.</li>
+<li>DoS/DDoS: tạo lưu lượng lớn làm gián đoạn dịch vụ.</li>
+<li>Exploit/Malware: khai thác lỗ hổng hoặc phát tán mã độc.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 14 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>14 / 18</span></div>
+<div class="subtitle">SNORT, SURICATA VÀ WAZUH</div>
+<h1>CÔNG CỤ PHỔ BIẾN</h1>
+<div class="line"></div>
+<ul>
+<li>Snort: IDS/IPS mạng dựa trên luật.</li>
+<li>Suricata: engine giám sát mạng đa luồng.</li>
+<li>Wazuh: giám sát endpoint, phân tích log và phát hiện sự kiện.</li>
+<li>Có thể kết hợp NIDS và HIDS để mở rộng phạm vi giám sát.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 15 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>15 / 18</span></div>
+<div class="subtitle">VỊ TRÍ TRONG HỆ THỐNG MẠNG</div>
+<h1>MÔ HÌNH TRIỂN KHAI</h1>
+<div class="line"></div>
+<ul>
+<li>Internet → Router/Firewall → Switch → Mạng nội bộ.</li>
+<li>NIDS nhận bản sao lưu lượng từ cổng SPAN/TAP.</li>
+<li>Máy chủ và máy trạm cài HIDS/Agent.</li>
+<li>Máy quản trị tập trung nhận cảnh báo và theo dõi sự kiện.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 16 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>16 / 18</span></div>
+<div class="subtitle">QUY TRÌNH ĐỀ XUẤT</div>
+<h1>CÁC BƯỚC TRIỂN KHAI</h1>
+<div class="line"></div>
+<ul>
+<li>Khảo sát sơ đồ mạng và dịch vụ quan trọng.</li>
+<li>Chọn vị trí sensor và phương án thu thập log.</li>
+<li>Cài đặt, cập nhật luật và cấu hình chính sách.</li>
+<li>Kiểm thử bằng lưu lượng an toàn trong môi trường được phép.</li>
+<li>Theo dõi cảnh báo, tinh chỉnh và sao lưu cấu hình.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 17 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>17 / 18</span></div>
+<div class="subtitle">ĐÁNH GIÁ GIẢI PHÁP</div>
+<h1>ƯU ĐIỂM VÀ HẠN CHẾ</h1>
+<div class="line"></div>
+<ul>
+<li>Ưu điểm: tăng khả năng quan sát và cảnh báo sớm.</li>
+<li>Hạn chế: có thể phát sinh false positive hoặc false negative.</li>
+<li>IPS cấu hình sai có thể chặn nhầm dịch vụ hợp lệ.</li>
+<li>Cần cập nhật chữ ký và giám sát hiệu năng.</li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+<!-- SLIDE 18 -->
+<section class="slide">
+<div class="top"><span>ĐỒ ÁN IDS / IPS</span><span>18 / 18</span></div>
+<div class="subtitle">TỔNG KẾT ĐỀ TÀI</div>
+<h1>KẾT LUẬN</h1>
+<div class="line"></div>
+<ul>
+<li>IDS/IPS là lớp bảo vệ quan trọng trong hệ thống an ninh mạng.</li>
+<li>IDS tập trung phát hiện và cảnh báo.</li>
+<li>IPS có thêm khả năng ngăn chặn lưu lượng độc hại.</li>
+<li>Nên kết hợp IDS/IPS với firewall và quy trình ứng phó sự cố.</li>
+<li><strong>CẢM ƠN THẦY/CÔ VÀ CÁC BẠN ĐÃ THEO DÕI!</strong></li>
+</ul>
+<div class="footer"><span>NETWORK SECURITY</span><span>CAO THẮNG</span></div>
+</section>
+
+</div>
+
+<div class="controls">
+<button onclick="move(-1)">← Trước</button>
+<span id="counter">01 / 18</span>
+<button onclick="move(1)">Tiếp →</button>
+<button onclick="window.print()">In / Xuất PDF</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function showSlide(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+
+    slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === current);
+    });
+
+    document.getElementById("counter").textContent =
+        String(current + 1).padStart(2, "0") + " / 18";
+}
+
+function move(direction) {
+    showSlide(current + direction);
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowRight" || event.key === "PageDown") {
+        move(1);
+    }
+
+    if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        move(-1);
+    }
+});
+</script>
+
+</body>
+</html>
